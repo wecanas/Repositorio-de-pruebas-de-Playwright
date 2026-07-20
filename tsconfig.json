@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",                      // soporta promesas, async/await, etc.
+    "module": "commonjs",                    // Usa el sistema de módulos estándar de Node.js (require/module.exports).
+    "lib": ["ES2020"],
+    "outDir": "./dist",                      // Todo el JavaScript compilado se guardará en la carpeta
+    "rootDir": "./tests",                    // Indica que tu código fuente está en la carpeta de pruebas.  
+    "strict": true,                          // Activa todas las comprobaciones de seguridad. Es el "modo difícil" que evita errores comunes, como usar variables que podrían ser null
+    "esModuleInterop": true,                 // Permite importar librerías de JavaScript antiguo como si fueran modernas (usando import).
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true, //Evita problemas si trabajas en Windows y luego subes a Linux, obligando a respetar mayúsculas y minúsculas en los nombres de archivos.
+    "resolveJsonModule": true,                //  Te deja importar archivos .json directamente en tu código.
+    "declaration": true,                      //  Genera archivos .d.ts, que sirven para que otras personas vean los tipos de tus funciones sin leer todo el código.
+    "declarationMap": true,
+    "sourceMap": true,                        // Crea archivos que conectan el JS compilado con tu código TS original. Así, si hay un error, el navegador o Node te dirán exactamente en qué línea de TypeScript falló.
+    "moduleResolution": "node"
+  },
+  "include": ["tests/**/*"],                  // Solo compila lo que esté dentro de la carpeta tests.
+  "exclude": ["node_modules"]                 // Ignora completamente las librerías externas (no necesitas compilarlas, ya vienen listas)
+}
